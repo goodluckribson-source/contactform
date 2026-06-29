@@ -1,0 +1,569 @@
+/* ==========================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================== */
+:root {
+  /* Color Palette (HSL for harmony) */
+  --primary-hue: 250;
+  --secondary-hue: 220;
+  
+  --primary-color: hsl(var(--primary-hue), 80%, 65%);
+  --primary-hover: hsl(var(--primary-hue), 80%, 58%);
+  --primary-light: hsla(var(--primary-hue), 80%, 65%, 0.15);
+  
+  --success-color: hsl(150, 75%, 45%);
+  --success-light: hsla(150, 75%, 45%, 0.1);
+  --error-color: hsl(355, 80%, 60%);
+  --error-light: hsla(355, 80%, 60%, 0.1);
+  
+  --bg-dark: hsl(224, 32%, 12%);
+  --card-bg: hsla(224, 32%, 18%, 0.65);
+  --border-color: hsla(224, 32%, 30%, 0.4);
+  --border-focus: hsl(var(--primary-hue), 80%, 65%);
+  
+  --text-primary: hsl(210, 40%, 98%);
+  --text-secondary: hsl(215, 20%, 75%);
+  --text-muted: hsl(215, 15%, 55%);
+  
+  /* Layout & Decor */
+  --radius-lg: 16px;
+  --radius-md: 8px;
+  --radius-sm: 4px;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================
+   BASE & LAYOUT STYLES
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-dark);
+  background-image: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.78)), url('https://rare-gallery.com/uploads/posts/663506-Madonna-quote.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+
+/* Decorative Background Blobs */
+.background-decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+}
+
+.blob-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--primary-color);
+  top: -10%;
+  right: -5%;
+}
+
+.blob-2 {
+  width: 600px;
+  height: 600px;
+  background: hsl(280, 80%, 60%);
+  bottom: -15%;
+  left: -10%;
+}
+
+/* Container */
+.contact-container {
+  width: 100%;
+  max-width: 680px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.contact-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.contact-header h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--text-primary) 30%, hsl(var(--primary-hue), 80%, 75%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.75rem;
+}
+
+.contact-header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: 300;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   FORM CONTAINER & GLASSMORPHISM
+   ========================================== */
+.form-wrapper {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-bounce);
+}
+
+/* ==========================================
+   FIELDSET & LEGEND
+   ========================================== */
+.form-group {
+  border: none;
+  margin-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group:last-of-type {
+  margin-bottom: 2rem;
+}
+
+.form-group legend {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  padding: 0 0.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.form-group legend::after {
+  content: '';
+  flex-grow: 1;
+  height: 1px;
+  background: linear-gradient(90deg, hsla(var(--primary-hue), 80%, 65%, 0.3), transparent);
+  margin-left: 1rem;
+}
+
+/* Responsive Row */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 580px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ==========================================
+   FORM CONTROLS & INPUTS
+   ========================================== */
+.input-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.input-control label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition-smooth);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-wrapper input,
+.input-wrapper select,
+.input-wrapper textarea {
+  width: 100%;
+  padding: 14px 18px;
+  background-color: rgba(15, 23, 42, 0.4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+  outline: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Specific styling for fields that might have icons */
+.input-wrapper input,
+.input-wrapper select {
+  padding-right: 42px; /* Leave space for validation indicators/arrows */
+}
+
+.input-wrapper textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Placeholder styles */
+::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* Focus Visual Ring Effect */
+.focus-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  transition: var(--transition-smooth);
+  box-sizing: border-box;
+}
+
+.input-wrapper input:focus ~ .focus-border,
+.input-wrapper select:focus ~ .focus-border,
+.input-wrapper textarea:focus ~ .focus-border {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 12px var(--primary-light);
+}
+
+/* Customize dropdown select */
+.custom-select {
+  position: relative;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 18px;
+  pointer-events: none;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  transition: var(--transition-smooth);
+}
+
+.input-wrapper select:focus ~ .select-arrow {
+  transform: rotate(180deg);
+  color: var(--primary-color);
+}
+
+/* Style select options internally */
+.input-wrapper select option {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+}
+
+/* Character Counter for Textarea */
+.char-count {
+  position: absolute;
+  bottom: -22px;
+  right: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  transition: var(--transition-smooth);
+}
+
+/* ==========================================
+   VALIDATION VISUAL FEEDBACK
+   ========================================== */
+.error-message {
+  font-size: 0.8rem;
+  color: var(--error-color);
+  margin-top: 2px;
+  display: block;
+  opacity: 0;
+  transform: translateY(-5px);
+  max-height: 0;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+/* Input validation feedback icons */
+.validation-icon {
+  position: absolute;
+  right: 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: var(--transition-smooth);
+  pointer-events: none;
+}
+
+/* Error States */
+.input-control.is-invalid input,
+.input-control.is-invalid select,
+.input-control.is-invalid textarea {
+  border-color: var(--error-color);
+  background-color: var(--error-light);
+}
+
+.input-control.is-invalid .error-message {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 20px;
+  margin-top: 4px;
+}
+
+.input-control.is-invalid .validation-icon {
+  opacity: 1;
+  transform: scale(1);
+  background: var(--error-color);
+}
+
+.input-control.is-invalid .validation-icon::after {
+  content: '!';
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Valid States */
+.input-control.is-valid input,
+.input-control.is-valid select,
+.input-control.is-valid textarea {
+  border-color: var(--success-color);
+  background-color: var(--success-light);
+}
+
+.input-control.is-valid .validation-icon {
+  opacity: 1;
+  transform: scale(1);
+  background: var(--success-color);
+}
+
+.input-control.is-valid .validation-icon::after {
+  content: '✓';
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Focus styles reset on valid/invalid to look clean */
+.input-control.is-invalid input:focus ~ .focus-border,
+.input-control.is-invalid select:focus ~ .focus-border,
+.input-control.is-invalid textarea:focus ~ .focus-border {
+  border-color: var(--error-color);
+  box-shadow: 0 0 10px var(--error-light);
+}
+
+.input-control.is-valid input:focus ~ .focus-border,
+.input-control.is-valid select:focus ~ .focus-border,
+.input-control.is-valid textarea:focus ~ .focus-border {
+  border-color: var(--success-color);
+  box-shadow: 0 0 10px var(--success-light);
+}
+
+/* ==========================================
+   BUTTON & ACTION STYLES
+   ========================================== */
+.form-actions {
+  margin-top: 1.5rem;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, hsl(280, 80%, 60%) 100%);
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+  position: relative;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.2);
+}
+
+/* Button Loading & Success Animations */
+.btn-loader,
+.btn-success-icon {
+  display: none;
+}
+
+.submit-button.submitting .btn-text {
+  opacity: 0.5;
+}
+
+.submit-button.submitting .btn-loader {
+  display: inline-block;
+  animation: spinner 0.8s linear infinite;
+}
+
+.submit-button.success {
+  background: var(--success-color);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.submit-button.success .btn-text {
+  display: none;
+}
+
+.submit-button.success .btn-success-icon {
+  display: block;
+  animation: bounceIn 0.3s ease forwards;
+}
+
+@keyframes spinner {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.1); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ==========================================
+   SUCCESS SCREEN PANEL
+   ========================================== */
+.success-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem 0;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.success-icon-wrapper {
+  width: 72px;
+  height: 72px;
+  background-color: var(--success-light);
+  border: 2px solid var(--success-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--success-color);
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.success-checkmark {
+  width: 36px;
+  height: 36px;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawCheckmark 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+
+.success-panel h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--success-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.success-panel p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+  max-width: 440px;
+}
+
+.reset-button {
+  padding: 12px 24px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.reset-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--text-secondary);
+}
+
+/* Utilities */
+.hidden {
+  display: none !important;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawCheckmark {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
